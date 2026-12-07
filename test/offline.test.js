@@ -161,7 +161,9 @@ describe('Scrape URL', () => {
     const out = await appTester(op.perform, { authData: auth, inputData: { url: 'https://example.com/', maxCredits: '4' } });
     expect(sent.urls).toEqual(['https://example.com/']);
     expect(sent.maxCredits).toBe(4);
-    expect(typeof sent.webhook_url).toBe('string');
+    expect(sent.webhook_url).toBeUndefined();
+    expect(typeof sent.webhook.url).toBe('string');
+    expect(sent.webhook.events).toEqual(['scrape.completed', 'scrape.failed']);
     expect(out).toEqual({ id: 'b1', status: 'queued', url: 'https://example.com/' });
   });
 

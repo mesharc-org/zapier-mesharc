@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+Scrape URL asks MeshArc for one message per run (`scrape.completed` or `scrape.failed`) instead of two, so Zapier's single-use callback no longer answers the second with a 403.
+
 ## 1.0.0
 
 The first release.

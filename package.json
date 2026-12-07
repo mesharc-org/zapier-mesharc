@@ -1,6 +1,6 @@
 {
   "name": "zapier-mesharc",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MeshArc for Zapier: start Zaps when a watched site changes, and scrape pages, crawl sites and search the web.",
   "homepage": "https://mesharc.dev",
   "repository": {
