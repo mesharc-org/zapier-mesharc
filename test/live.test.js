@@ -100,7 +100,8 @@ describeLive('live, against a local MeshArc', () => {
 
   it('Scrape URL: the scrape the action starts calls back, and the step resumes with the page', async () => {
     // The body perform sends, with this machine standing in for Zapier's callback URL.
-    const started = await api('POST', '/scrape', { urls: [`${site}pricing.html`], webhook_url: `${base}/callback` });
+    const started = await api('POST', '/scrape', { urls: [`${site}pricing.html`],
+      webhook: { url: `${base}/callback`, events: ['scrape.completed', 'scrape.failed'] } });
     expect(started.status).toBe(202);
     const callback = await waitFor((m) => m.path === '/callback' && m.json.event === 'scrape.completed', 120);
     expect(callback.json.data.batch.id).toBe(started.body.id);

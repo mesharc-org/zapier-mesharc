@@ -34,7 +34,8 @@ const perform = async (z, bundle) => {
     return { scrapeId: response.data.id, url, title: null, markdown: null, httpStatus: null,
       pageStatus: response.data.status, words: null, language: null, credits: null, crawledAt: null };
   }
-  const body = { urls: [url], webhook_url: z.generateCallbackUrl() };
+  // One message for the callback: Zapier's callback URL takes one, and answers a second with a 403.
+  const body = { urls: [url], webhook: { url: z.generateCallbackUrl(), events: ['scrape.completed', 'scrape.failed'] } };
   if (maxCredits) body.maxCredits = maxCredits;
   const response = await call(z, 'POST', '/scrape', { body });
   return { id: response.data.id, status: response.data.status, url };
